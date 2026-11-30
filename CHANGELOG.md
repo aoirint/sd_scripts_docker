@@ -9,6 +9,10 @@ releases.
 
 ## [Unreleased]
 
+### Changed
+
+- Update the bundled sd-scripts checkout from v0.12.0 to v0.13.1.
+
 ## [v0.5.0] - 2026-10-24 UTC
 
 ### Changed

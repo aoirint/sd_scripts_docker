@@ -4,7 +4,7 @@ version = "0.0.0"
 requires-python = "==3.12.*"
 
 # Originally copied from kohya-ss/sd-scripts
-# https://github.com/kohya-ss/sd-scripts/blob/690ea7f96c23182352ec63def76d431c6120bd2f/requirements.txt
+# https://github.com/kohya-ss/sd-scripts/blob/88ff6b5391e89822d0463df8769591273d0d28b1/requirements.txt
 dependencies = [
   "accelerate==1.15.0",
   "transformers==5.17.0",
