@@ -4,7 +4,7 @@ ARG CUDA_RUNTIME_IMAGE=nvidia/cuda:12.9.1-cudnn-runtime-ubuntu24.04@sha256:d02c4
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336
 ARG PYTHON_VERSION=3.12.15
 ARG SD_SCRIPTS_URL=https://github.com/kohya-ss/sd-scripts
-ARG SD_SCRIPTS_VERSION=690ea7f96c23182352ec63def76d431c6120bd2f
+ARG SD_SCRIPTS_VERSION=88ff6b5391e89822d0463df8769591273d0d28b1
 
 FROM ${UV_IMAGE} AS uv
 
@@ -30,7 +30,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     apt-get update
 
     apt-get install -y --no-install-recommends \
-        ca-certificates=20260816ubuntu0.24.04.1 \
+        ca-certificates=20260816ubuntu0.24.04.2 \
         git=1:2.43.0-1ubuntu7.4
 SH
 
@@ -74,7 +74,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     apt-get update
 
     apt-get install -y --no-install-recommends \
-        ca-certificates=20260816ubuntu0.24.04.1 \
+        ca-certificates=20260816ubuntu0.24.04.2 \
         libgl1=1.7.0-1build1 \
         libglib2.0-0t64=2.80.0-6ubuntu3.10 \
         tk=8.6.14build1

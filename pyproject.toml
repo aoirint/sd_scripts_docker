@@ -4,7 +4,7 @@ version = "0.0.0"
 requires-python = "==3.12.*"
 
 # Originally copied from kohya-ss/sd-scripts
-# https://github.com/kohya-ss/sd-scripts/blob/690ea7f96c23182352ec63def76d431c6120bd2f/requirements.txt
+# https://github.com/kohya-ss/sd-scripts/blob/88ff6b5391e89822d0463df8769591273d0d28b1/requirements.txt
 dependencies = [
   "accelerate==1.15.0",
   "transformers==5.17.0",
@@ -29,7 +29,7 @@ dependencies = [
   "numpy",
   # for BLIP captioning
   "requests==2.33.0",
-  "timm==0.6.12",
+  "timm==0.6.13",
   "fairscale==0.4.13",
   # for WD14 captioning (onnx)
   "onnx==1.22.0",
@@ -52,15 +52,10 @@ dependencies = [
 [tool.uv]
 package = false
 exclude-newer = "P7D"
-# Temporary exceptions for upstream security fixes; remove after 2026-10-27 UTC.
-# https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2
-# https://github.com/tox-dev/filelock/security/advisories/GHSA-2g95-wg33-c5x2
-# https://github.com/pypa/setuptools/security/advisories/GHSA-xmj3-9gf7-h52w
-exclude-newer-package = { certifi = "2026-10-21T00:00:00Z", filelock = "2026-10-18T00:00:00Z", setuptools = "2026-10-20T00:00:00Z" }
 constraint-dependencies = [
   "certifi>=2026.10.19",
   "filelock>=4.2.1",
-  "setuptools==84.1.0",
+  "setuptools==84.2.1",
   "pillow>=13.0.0",
 ]
 
