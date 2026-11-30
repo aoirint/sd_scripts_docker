@@ -203,13 +203,15 @@ docker buildx imagetools inspect ghcr.io/astral-sh/uv:<tag>
 Use the multi-architecture index digest unless the image is intentionally
 limited to one platform.
 
-Keep apt packages version-pinned so `hadolint` can verify the Dockerfile. To
-find apt candidate versions for the pinned CUDA runtime image:
+The builder and runtime resolve Ubuntu packages from `UBUNTU_SNAPSHOT` in the
+Dockerfile, using the signed [Ubuntu Snapshot Service][ubuntu-snapshot].
+When advancing it, choose a timestamp at least seven days old. Review the
+resolved package versions and Ubuntu security notices before building, then
+confirm the installed versions with `dpkg-query -W` in both image stages.
+The APT installs use only Ubuntu's snapshot. The pinned CUDA image supplies
+CUDA and cuDNN.
 
-```shell
-docker run --rm 'nvidia/cuda:<tag>@sha256:<digest>' bash -lc \
-  'set -euo pipefail; apt-get update >/dev/null; apt-cache policy ca-certificates git libgl1 libglib2.0-0t64 tk'
-```
+[ubuntu-snapshot]: https://snapshot.ubuntu.com/
 
 Package names can change between Ubuntu releases. For Ubuntu 24.04, use
 `libgl1` and `libglib2.0-0t64` instead of the older Ubuntu 22.04 package names
@@ -280,8 +282,8 @@ docker build --check .
 
 Both commands should complete without warnings for routine updates.
 
-If `hadolint` reports `DL3008`, pin the affected apt package versions. If it
-reports `DL3003` or `SC2164` around a `cd`, prefer `git -C` or `WORKDIR`
+The Dockerfile suppresses `DL3008` for the two snapshot-backed installation blocks.
+If hadolint reports `DL3003` or `SC2164` around a `cd`, prefer `git -C` or `WORKDIR`
 instead of changing directories inside a shell block.
 
 ## 9. Build the image
@@ -405,7 +407,7 @@ Confirm:
 - The `pyproject.toml` upstream requirements comment points at the same commit.
 - README upstream documentation links point at the same commit.
 - The CUDA base image digest matches the intended CUDA and Ubuntu tag.
-- Apt package versions were checked inside the selected CUDA image.
+- The Ubuntu snapshot and installed APT package versions were verified.
 - `uv.lock` resolves the selected PyTorch CUDA index.
 - Local extras are intentionally kept, updated, or removed.
 - Upstream sd-scripts pytest release tests passed in the built image.

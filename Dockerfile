@@ -3,10 +3,29 @@
 ARG CUDA_RUNTIME_IMAGE=nvidia/cuda:12.9.1-cudnn-runtime-ubuntu24.04@sha256:d02c4310b6d57ca0b16cd80298bdb33a74187baafe2eccd8a6a16180ddc90802
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336
 ARG PYTHON_VERSION=3.12.15
+# Review the signed Ubuntu archive before advancing the snapshot.
+ARG UBUNTU_SNAPSHOT=20261122T120000Z
 ARG SD_SCRIPTS_URL=https://github.com/kohya-ss/sd-scripts
 ARG SD_SCRIPTS_VERSION=88ff6b5391e89822d0463df8769591273d0d28b1
 
 FROM ${UV_IMAGE} AS uv
+
+FROM ${CUDA_RUNTIME_IMAGE} AS ubuntu-snapshot
+ARG UBUNTU_SNAPSHOT
+RUN <<SH
+    set -eu
+    mkdir -p /snapshot
+    # Historical archives retain signed metadata after its original expiry.
+    sed -E \
+        -e "s@^URIs: .*@URIs: https://snapshot.ubuntu.com/ubuntu/${UBUNTU_SNAPSHOT}/@" \
+        -e '/^Suites: /s/ noble-backports//' \
+        -e 's/^Components: .*/Components: main/' \
+        -e '/^URIs: /a Check-Valid-Until: no' \
+        /etc/apt/sources.list.d/ubuntu.sources > /snapshot/ubuntu.sources
+    printf '%s\n' \
+        'Dir::Etc::sourcelist "/run/ubuntu-snapshot/ubuntu.sources";' \
+        'Dir::Etc::sourceparts "-";' > /snapshot/apt.conf
+SH
 
 FROM ${CUDA_RUNTIME_IMAGE} AS builder
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
@@ -25,13 +44,16 @@ ENV DEBIAN_FRONTEND=noninteractive \
     UV_PROJECT_ENVIRONMENT=/opt/python-venv \
     PATH=/opt/python-venv/bin:/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
-RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+# Ubuntu dependencies are pinned by the signed archive snapshot.
+# hadolint ignore=DL3008
+RUN --mount=type=bind,from=ubuntu-snapshot,source=/snapshot,target=/run/ubuntu-snapshot \
+    --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked <<'SH'
-    apt-get update
+    apt-get -c /run/ubuntu-snapshot/apt.conf update --error-on=any
 
-    apt-get install -y --no-install-recommends \
-        ca-certificates=20260816ubuntu0.24.04.2 \
-        git=1:2.43.0-1ubuntu7.4
+    apt-get -c /run/ubuntu-snapshot/apt.conf install -y --no-install-recommends \
+        ca-certificates \
+        git
 SH
 
 COPY --from=uv /uv /usr/local/bin/uv
@@ -69,15 +91,18 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PATH=/opt/python-venv/bin:/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
     HF_HOME=/huggingface
 
-RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+# Ubuntu dependencies are pinned by the signed archive snapshot.
+# hadolint ignore=DL3008
+RUN --mount=type=bind,from=ubuntu-snapshot,source=/snapshot,target=/run/ubuntu-snapshot \
+    --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked <<'SH'
-    apt-get update
+    apt-get -c /run/ubuntu-snapshot/apt.conf update --error-on=any
 
-    apt-get install -y --no-install-recommends \
-        ca-certificates=20260816ubuntu0.24.04.2 \
-        libgl1=1.7.0-1build1 \
-        libglib2.0-0t64=2.80.0-6ubuntu3.10 \
-        tk=8.6.14build1
+    apt-get -c /run/ubuntu-snapshot/apt.conf install -y --no-install-recommends \
+        ca-certificates \
+        libgl1 \
+        libglib2.0-0t64 \
+        tk
 SH
 
 COPY --from=builder /usr/local/bin/uv /usr/local/bin/uv
