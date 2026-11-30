@@ -12,6 +12,12 @@ releases.
 ### Changed
 
 - Update the bundled sd-scripts checkout from v0.12.0 to v0.13.1.
+- Refresh compatible Python dependencies and remove the expired package-specific cooldown exceptions.
+
+### Fixed
+
+- Update timm to fix Python 3.12 imports used by training and tagging commands.
+- Replace the unavailable Ubuntu CA certificate package pin.
 
 ## [v0.5.0] - 2026-10-24 UTC
 
