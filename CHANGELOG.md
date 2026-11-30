@@ -9,6 +9,8 @@ releases.
 
 ## [Unreleased]
 
+## [v0.6.0] - 2026-11-30 UTC
+
 ### Changed
 
 - Update the bundled sd-scripts checkout from v0.12.0 to v0.13.1.
@@ -18,6 +20,11 @@ releases.
 
 - Update timm to fix Python 3.12 imports used by training and tagging commands.
 - Replace the unavailable Ubuntu CA certificate package pin.
+
+### Notes
+
+- The legacy BLIP captioning command still cannot start with the bundled
+  Transformers version.
 
 ## [v0.5.0] - 2026-10-24 UTC
 
@@ -306,7 +313,8 @@ releases.
 - Add the first GitHub Actions build workflow and disk cleanup step.
 - Add initial ignore rules for local work directories.
 
-[Unreleased]: https://github.com/aoirint/sd_scripts_docker/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/aoirint/sd_scripts_docker/compare/v0.6.0...HEAD
+[v0.6.0]: https://github.com/aoirint/sd_scripts_docker/compare/v0.5.0...v0.6.0
 [v0.5.0]: https://github.com/aoirint/sd_scripts_docker/compare/v0.4.0...v0.5.0
 [v0.4.0]: https://github.com/aoirint/sd_scripts_docker/compare/v0.3.1...v0.4.0
 [v0.3.1]: https://github.com/aoirint/sd_scripts_docker/compare/v0.3.0...v0.3.1
