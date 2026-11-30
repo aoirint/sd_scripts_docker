@@ -3,8 +3,8 @@
 ARG CUDA_RUNTIME_IMAGE=nvidia/cuda:12.9.1-cudnn-runtime-ubuntu24.04@sha256:d02c4310b6d57ca0b16cd80298bdb33a74187baafe2eccd8a6a16180ddc90802
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.13.1@sha256:4a1f3666816dafadd20ceb71eac9a7d56d7ef30279f7d64048519ab901ada336
 ARG PYTHON_VERSION=3.12.15
-# Review the signed Ubuntu archive before advancing the snapshot.
-ARG UBUNTU_SNAPSHOT=20261122T120000Z
+# Maintainer-approved cooldown exception for this snapshot to retain security fixes.
+ARG UBUNTU_SNAPSHOT=20261126T000000Z
 ARG SD_SCRIPTS_URL=https://github.com/kohya-ss/sd-scripts
 ARG SD_SCRIPTS_VERSION=88ff6b5391e89822d0463df8769591273d0d28b1
 
