@@ -1,38 +1,20 @@
 # Agent Instructions
 
-Use the Agent Skills in `.agents/skills/` when they match the task.
-For repository changes, create task worktrees under `.agents/worktrees/`.
-Keep changes focused, commit completed phases, and run the relevant project
-checks before opening or updating a pull request.
+- Use the matching Agent Skills in `.agents/skills/`.
+- Make repository changes in a task worktree under `.agents/worktrees/`.
+- Run the project checks relevant to the change before opening or updating a PR.
+- Keep `VERSION` unchanged for ordinary updates. Change it only to publish a release.
+
+## Project procedures
+
+- [Update sd-scripts](docs/operations/update-sd-scripts.md) for upstream, dependency, or image build changes.
+- [Publish Docker images](docs/operations/publish-images.md) for release changes.
 
 ## APM-managed Skills
 
-Repository-local Agent Skills are deployed to `.agents/skills/` by
-[APM](https://github.com/microsoft/apm). Do not edit that generated directory
-directly.
-
-- `apm.yml` pins the selected public
-  [aoirint/skills](https://github.com/aoirint/skills) package, and
-  `apm.lock.yaml` records its resolved commit and content hashes.
-- Keep this unpublished APM project at `version: 0.0.0` until its distribution
-  and versioning design is explicitly decided.
-- To restore the committed Skill set, run `apm install --frozen` from the
-  repository root, then run `apm audit --ci`.
-- Make shared Skill changes in
-  [aoirint/skills](https://github.com/aoirint/skills). This repository only
-  selects, pins, and deploys them.
-- To update the Skill dependency, review its source, commit pin, license, and
-  cooldown first. Preserve exact owned outputs before rebuilding the ledger.
-  Regenerate the lockfile with APM, complete and review its deployment ledger
-  with `apm install`, then verify with `apm install --frozen` and
-  `apm audit --ci`. Commit the manifest, lockfile,
-  notices, and generated `.agents/skills/` changes together.
-
-### Cooldown exceptions
-
-Use APM CLI 0.35.0 for lock operations.
-
-A maintainer may explicitly waive the normal seven-day wait for the latest
-`aoirint/skills` main commit. Record the waiver and exact full commit SHA in
-the pull request. That waiver applies only to the `aoirint/skills` commit; it
-does not waive review or cooldown requirements for any of its dependencies.
+- Use `apm-workflow` to review, update, or verify the selected Skills. Do not
+  edit the generated files in `.agents/skills/` directly.
+- Use APM CLI 0.35.0 for lock operations and keep the project version at `0.0.0`.
+- Restore with `apm install --frozen` and verify with `apm audit --ci`.
+- Propose common Skill changes in [aoirint/skills](https://github.com/aoirint/skills).
+- Record any direct-pin cooldown exception only in [Third-Party Notices](THIRD_PARTY_NOTICES.md).

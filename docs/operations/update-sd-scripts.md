@@ -14,7 +14,7 @@ The update normally touches these files:
 - `Dockerfile`
 - `pyproject.toml`
 - `uv.lock`
-- `README.md`
+- `docs/guides/run-sd-scripts.md`
 
 The repository uses `pyproject.toml` as the local dependency declaration, but
 the source of truth for sd-scripts runtime dependencies is the upstream
@@ -252,9 +252,9 @@ Pay special attention to:
   not support the selected version.
 - Local extras that disappeared because upstream commented them out.
 
-## 7. Update README links
+## 7. Update guide links
 
-If README links point at upstream sd-scripts documentation by commit SHA,
+If the [usage guide](../guides/run-sd-scripts.md) links point at upstream sd-scripts documentation by commit SHA,
 update those links to the selected commit. For example:
 
 ```markdown
@@ -262,7 +262,7 @@ https://github.com/kohya-ss/sd-scripts/blob/<commit-sha>/docs/train_README-ja.md
 ```
 
 If the update changes the image's supported GPU, CUDA, Python, or Docker
-requirements, update the README requirements section in the same PR.
+requirements, update the guide's requirements in the same PR.
 
 ## 8. Run static checks
 
@@ -396,14 +396,14 @@ Review the diff:
 ```shell
 git diff --stat
 git diff --check
-git diff -- Dockerfile pyproject.toml uv.lock README.md docs/update-sd-scripts.md
+git diff -- Dockerfile pyproject.toml uv.lock docs/guides/run-sd-scripts.md docs/operations/update-sd-scripts.md
 ```
 
 Confirm:
 
 - `SD_SCRIPTS_VERSION` is an exact commit SHA from the selected tag.
 - The `pyproject.toml` upstream requirements comment points at the same commit.
-- README upstream documentation links point at the same commit.
+- Usage guide upstream documentation links point at the same commit.
 - The CUDA base image digest matches the intended CUDA and Ubuntu tag.
 - Apt package versions were checked inside the selected CUDA image.
 - `uv.lock` resolves the selected PyTorch CUDA index.
@@ -431,5 +431,5 @@ The PR body should include:
   skipped.
 
 Do not update `VERSION` as part of the sd-scripts update unless the same PR is
-also intentionally publishing a Docker image release. Follow the README release
-procedure separately after the update PR is merged.
+also intentionally publishing a Docker image release. Follow the [release procedure](publish-images.md)
+separately after the update PR is merged.
