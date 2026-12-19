@@ -9,7 +9,7 @@ dependencies:
   apm:
     - git: aoirint/skills
       # Cooldown exception:
-      # Reason: Adopt updated shared Skill guidance
+      # Reason: Maintainer-owned source
       # Expires: 2026-12-26T07:23:54Z
       ref: 91f76e10efe006b1fdfc7656fad36114d6ba85e8
       skills:
