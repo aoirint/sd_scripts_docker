@@ -8,7 +8,10 @@ targets:
 dependencies:
   apm:
     - git: aoirint/skills
-      ref: d7e4e238f6aa4f80b1be13194a0e291bc18aef0f
+      # Cooldown exception:
+      # Reason: Maintainer-owned source
+      # Expires: 2026-12-26T07:23:54Z
+      ref: 91f76e10efe006b1fdfc7656fad36114d6ba85e8
       skills:
         - apm-workflow
         - changelog-workflow

@@ -20,7 +20,13 @@ Do not change the bootstrap manifest automatically. Use this proposal flow:
    output to the proposal.
 4. After approval, obtain the candidate through the [temporary artifact
    flow](cli-acquisition.md) and run representative lock, frozen-install, audit, and
-   deployed-output checks without changing the active installation or PATH.
+   deployed-output checks in disposable fixtures. Keep active installations,
+   PATH, consumer pins, and existing locks outside the canary. If deep Windows
+   paths or deployed Skill links matter to the task, check those in the fixture:
+   [0.37.0](https://github.com/microsoft/apm/releases/tag/v0.37.0) fixes a
+   deep-path Git probe, and
+   [0.39.1](https://github.com/microsoft/apm/releases/tag/v0.39.1) fixes links
+   from agents to sibling Skills deployed by the same install.
    A reproducible resolver, lock migration, install, audit, or output failure
    rejects the candidate even after cooldown; keep the current bootstrap and
    record the evidence instead of trying a newer unreviewed release.

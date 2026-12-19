@@ -1,40 +1,40 @@
 {
-  "version": "v0.35.0",
-  "published_at": "2026-10-22T22:51:41Z",
+  "version": "v0.39.1",
+  "published_at": "2026-11-26T16:41:14Z",
   "cooldown_days": 7,
-  "eligible_on": "2026-10-29T22:51:41Z",
-  "release_url": "https://github.com/microsoft/apm/releases/tag/v0.35.0",
+  "eligible_on": "2026-12-03T16:41:14Z",
+  "release_url": "https://github.com/microsoft/apm/releases/tag/v0.39.1",
   "download_url_template": "https://github.com/microsoft/apm/releases/download/{version}/{asset}",
   "assets": [
     {
       "platform": "macos-arm64",
       "archive": "apm-darwin-arm64.tar.gz",
       "extracted_directory": "apm-darwin-arm64",
-      "sha256": "cb2c54152e3bd39acfe2fbda4a2aa91d2af914e24859d3623423efd7b27e3dd0"
+      "sha256": "d220db9fc7331cd7ac7fdcc2fced12a8f2482640b3863e343e332d7fbb4bd7c2"
     },
     {
       "platform": "macos-x86_64",
       "archive": "apm-darwin-x86_64.tar.gz",
       "extracted_directory": "apm-darwin-x86_64",
-      "sha256": "ee17daf433c49ed481d9f2ddee31825cbced9390637cab9a5138815bbace327c"
+      "sha256": "f69163c25c848504e661b1656b6e50218b45a9922932a376d6eaeb2ffc0615ee"
     },
     {
       "platform": "linux-arm64",
       "archive": "apm-linux-arm64.tar.gz",
       "extracted_directory": "apm-linux-arm64",
-      "sha256": "ada8901ce1b29e5d188629eeed64e8499853a8cb5f047630ebedbde24008508e"
+      "sha256": "06e142d76368aa4d8b1e933979b8260b16eaa41abbccbb6173d34be51754f429"
     },
     {
       "platform": "linux-x86_64",
       "archive": "apm-linux-x86_64.tar.gz",
       "extracted_directory": "apm-linux-x86_64",
-      "sha256": "5aa23ce61eebae9411668f507772cdb5d87252c760078dc59b5acdc5188d785b"
+      "sha256": "e6ee846e6625d2ed6e29a73273550e65b8482e6598d2ab3c24a9a68dc6678c17"
     },
     {
       "platform": "windows-x86_64",
       "archive": "apm-windows-x86_64.zip",
       "extracted_directory": "apm-windows-x86_64",
-      "sha256": "9a0a912b3ba68ac154b940e1931425c85f03edcfcc2339661d3aa32d8fa17c2f"
+      "sha256": "b1376a71f1e31499feaf2ce850fb0b511d7fcea20842204588d742b9020c460f"
     }
   ]
 }

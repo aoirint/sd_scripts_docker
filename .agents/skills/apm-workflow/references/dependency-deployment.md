@@ -25,12 +25,20 @@ or MCP dependency:
    unclear license or required notice as a blocker unless a maintainer records
    an explicit exception.
 4. Add the dependency to `apm.yml` with the full commit SHA, never a default
-   branch, `latest`, or an unbounded range. When selecting multiple Skills from
-   one repository at one ref, use one object-form dependency with `git`, `ref`,
-   and `skills`; do not encode each Skill as a separate virtual dependency.
-   Keep separate entries only when their repository, ref, or dependency policy
-   differs. Keep MCP entries under the same review gate and do not put tokens
-   in tracked YAML.
+   branch, `latest`, or an unbounded range. During migration, check existing
+   branch or tag refs against the exact origin name, as required by
+   [APM 0.39](https://github.com/microsoft/apm/releases/tag/v0.39.0). For multiple
+   Skills from the same repository, use one object-form dependency with `git`,
+   `ref`, and `skills`. To add a Skill, extend that list and use one reviewed
+   commit for all selected Skills. If the old commit lacks the new Skill,
+   review the existing Skills' changes at the proposed commit. Do not add a
+   separate virtual dependency just to avoid changing the existing pin.
+   Split pins only for a documented compatibility or dependency-policy
+   requirement. If the shared pin cannot advance, report the blocker instead.
+   Record a direct commit's cooldown exception once in the project's designated
+   record. If that record is the dependency's notice, update it rather than
+   duplicating it in `apm.yml` or under individual Skills. Keep MCP entries
+   under the same review gate and do not put tokens in tracked YAML.
 5. Run `apm lock` to resolve and download without deploying to agent targets.
    Review `apm.lock.yaml`: each dependency must resolve to the expected commit
    and carry its content hash. For a new or changed deployment, complete and

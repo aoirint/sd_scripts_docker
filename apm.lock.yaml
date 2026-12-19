@@ -1,15 +1,18 @@
-lockfile_version: '1'
-apm_version: 0.35.0
+lockfile_version: '4'
+apm_version: 0.40.1
+manifest_targets:
+- codex
 dependencies:
 - repo_url: aoirint/skills
   name: skills
   host: github.com
-  resolved_commit: d7e4e238f6aa4f80b1be13194a0e291bc18aef0f
-  resolved_ref: d7e4e238f6aa4f80b1be13194a0e291bc18aef0f
+  resolved_commit: 91f76e10efe006b1fdfc7656fad36114d6ba85e8
+  resolved_ref: 91f76e10efe006b1fdfc7656fad36114d6ba85e8
   version: 0.0.0
   package_type: apm_package
   deployed_files:
   - .agents/skills/apm-workflow
+  - .agents/skills/apm-workflow/LICENSE
   - .agents/skills/apm-workflow/README.md
   - .agents/skills/apm-workflow/SKILL.md
   - .agents/skills/apm-workflow/agents/openai.yaml
@@ -25,19 +28,23 @@ dependencies:
   - .agents/skills/apm-workflow/scripts/propose_bootstrap_update.py
   - .agents/skills/apm-workflow/scripts/propose_bootstrap_update.py.lock
   - .agents/skills/changelog-workflow
+  - .agents/skills/changelog-workflow/LICENSE
   - .agents/skills/changelog-workflow/README.md
   - .agents/skills/changelog-workflow/SKILL.md
   - .agents/skills/changelog-workflow/agents/openai.yaml
   - .agents/skills/code-quality-check
+  - .agents/skills/code-quality-check/LICENSE
   - .agents/skills/code-quality-check/README.md
   - .agents/skills/code-quality-check/SKILL.md
   - .agents/skills/code-quality-check/agents/openai.yaml
   - .agents/skills/code-quality-check/references/avoiding-overengineering.md
   - .agents/skills/commit-message-quality-check
+  - .agents/skills/commit-message-quality-check/LICENSE
   - .agents/skills/commit-message-quality-check/README.md
   - .agents/skills/commit-message-quality-check/SKILL.md
   - .agents/skills/commit-message-quality-check/agents/openai.yaml
   - .agents/skills/docker-quality-check
+  - .agents/skills/docker-quality-check/LICENSE
   - .agents/skills/docker-quality-check/README.md
   - .agents/skills/docker-quality-check/SKILL.md
   - .agents/skills/docker-quality-check/agents/openai.yaml
@@ -49,10 +56,12 @@ dependencies:
   - .agents/skills/docker-quality-check/references/registry-image-deletion.md
   - .agents/skills/docker-quality-check/references/runtime-isolation-validation.md
   - .agents/skills/git-worktree-workflow
+  - .agents/skills/git-worktree-workflow/LICENSE
   - .agents/skills/git-worktree-workflow/README.md
   - .agents/skills/git-worktree-workflow/SKILL.md
   - .agents/skills/git-worktree-workflow/agents/openai.yaml
   - .agents/skills/github-workflow
+  - .agents/skills/github-workflow/LICENSE
   - .agents/skills/github-workflow/README.md
   - .agents/skills/github-workflow/SKILL.md
   - .agents/skills/github-workflow/agents/openai.yaml
@@ -61,19 +70,25 @@ dependencies:
   - .agents/skills/github-workflow/references/repository-settings.md
   - .agents/skills/github-workflow/scripts/check_llm_disclosure.py
   - .agents/skills/gitignore-workflow
+  - .agents/skills/gitignore-workflow/LICENSE
   - .agents/skills/gitignore-workflow/README.md
   - .agents/skills/gitignore-workflow/SKILL.md
   - .agents/skills/gitignore-workflow/agents/openai.yaml
   - .agents/skills/prose-quality-check
+  - .agents/skills/prose-quality-check/LICENSE
   - .agents/skills/prose-quality-check/README.md
+  - .agents/skills/prose-quality-check/SKILL.ja.md
   - .agents/skills/prose-quality-check/SKILL.md
   - .agents/skills/prose-quality-check/agents/openai.yaml
   - .agents/skills/prose-quality-check/assets/markdownlint-cli2.yaml
   - .agents/skills/prose-quality-check/references/durable-context.md
   - .agents/skills/prose-quality-check/references/handoff-notes.md
+  - .agents/skills/prose-quality-check/references/markdown-list-boundaries.ja.md
+  - .agents/skills/prose-quality-check/references/markdown-list-boundaries.md
   - .agents/skills/prose-quality-check/references/status-wording.md
   - .agents/skills/prose-quality-check/references/writing-guides.md
   - .agents/skills/python-quality-check
+  - .agents/skills/python-quality-check/LICENSE
   - .agents/skills/python-quality-check/README.md
   - .agents/skills/python-quality-check/SKILL.md
   - .agents/skills/python-quality-check/agents/openai.yaml
@@ -88,44 +103,56 @@ dependencies:
   - .agents/skills/python-quality-check/scripts/test_check_project.py
   - .agents/skills/python-quality-check/scripts/test_inspect_distribution.py
   - .agents/skills/release-note-workflow
+  - .agents/skills/release-note-workflow/LICENSE
   - .agents/skills/release-note-workflow/README.md
   - .agents/skills/release-note-workflow/SKILL.md
   - .agents/skills/release-note-workflow/agents/openai.yaml
   - .agents/skills/security-check
+  - .agents/skills/security-check/LICENSE
   - .agents/skills/security-check/README.md
   - .agents/skills/security-check/SKILL.md
   - .agents/skills/security-check/agents/openai.yaml
   - .agents/skills/security-check/references/advisory-review.md
   - .agents/skills/security-check/references/artifact-inspection.md
+  - .agents/skills/security-check/references/common-cooldown-exception-rules.md
+  - .agents/skills/security-check/references/compose-cooldown-exceptions.md
   - .agents/skills/security-check/references/distributed-software-licensing.md
   - .agents/skills/security-check/references/external-code-execution.md
+  - .agents/skills/security-check/references/nuget-cooldown-exceptions.md
+  - .agents/skills/security-check/references/pnpm-cooldown-exceptions.md
+  - .agents/skills/security-check/references/uv-cooldown-exceptions.md
   deployed_file_hashes:
+    .agents/skills/apm-workflow/LICENSE: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
     .agents/skills/apm-workflow/README.md: sha256:e346edab06f5ec792cdb77edcaa8042f523af67753dc4fe72498ae1899b87c89
-    .agents/skills/apm-workflow/SKILL.md: sha256:e0d74b6166c810e57869ac349e400b73fb6502e46c3b979b9489bd3305b7faa0
+    .agents/skills/apm-workflow/SKILL.md: sha256:6c6e57d8bd3a630194d8b3c46c1a459dec6fff4a87fc81fa584f4df63083fbb1
     .agents/skills/apm-workflow/agents/openai.yaml: sha256:f3c083196472ec9253886b369202ddeb8eb2534fd2da9799798bae2eb33b2e55
-    .agents/skills/apm-workflow/references/apm-bootstrap.json: sha256:9112412627ced083e1e687d4b3623217af40cc3f815a2ce294e5e8d5aac1c331
-    .agents/skills/apm-workflow/references/bootstrap-refresh.md: sha256:e12c66f02ca6b3b56d5679fe2f28b9c23d4ce060cf7f448204da40d7508c0e32
-    .agents/skills/apm-workflow/references/cli-acquisition.md: sha256:9274eeaab5ea5d1c6e9ec015ee36a4dcc2dc3e8f2be8bcad3f5cdac5ebde3dd4
-    .agents/skills/apm-workflow/references/cli-selection.md: sha256:fb363afd421212d2e19d7e7125e0a49224fbfc329f9f493ad175d055fafe06e6
+    .agents/skills/apm-workflow/references/apm-bootstrap.json: sha256:4da9bfa17c484f13438c122311442cb004cdf97b87bbec1bfc5868e72e84576f
+    .agents/skills/apm-workflow/references/bootstrap-refresh.md: sha256:9f6817c0d9cfff674afc918a249959c216193f035cce5ad91928d46a171e09bc
+    .agents/skills/apm-workflow/references/cli-acquisition.md: sha256:996f339a598826261d85ad8beba37c2f1501ed4a91e136ff5b4b26f8133a0798
+    .agents/skills/apm-workflow/references/cli-selection.md: sha256:e592e5db5cd61c19b038038687fc333d0b712e4f87279718c55236dd694613e9
     .agents/skills/apm-workflow/references/collection-maintenance.md: sha256:e859dd72ea48ea0cad3108e3ca6ac6a4f6b15bb8af93b0e7f86b40c6a24fcb72
-    .agents/skills/apm-workflow/references/completion.md: sha256:83ca37b3a24f5d57b374aa5d4d0ede40c9b7879ddb30ee88b1cb3a4f0dce513e
-    .agents/skills/apm-workflow/references/dependency-deployment.md: sha256:e43aa1dbc4b786d016ff38f9af5c92341950104c1a0bd0fe9a8f52c29a2e1b65
+    .agents/skills/apm-workflow/references/completion.md: sha256:9be00c33d344270a5dfd08ae7ed6dbabf0718ceae8aafa6bd35906a84658d9d9
+    .agents/skills/apm-workflow/references/dependency-deployment.md: sha256:bd7e058b06117fc7542b6bb9ba61a2e2fa7bfa6025e38831c58407a84fe791a7
     .agents/skills/apm-workflow/references/dependency-updates.md: sha256:1fbed28f1c6199da029394e26704e0f812b74ffc9a33e2acbf5b227ee1d2d3c9
     .agents/skills/apm-workflow/references/upstream-sources.md: sha256:7507a8ce63d30c2749d1c4f5ba96c6b7d5be829df7d5f542455426499f84e1fd
     .agents/skills/apm-workflow/scripts/propose_bootstrap_update.py: sha256:878feade115442de0c9c0f23856b1fca0b79cad117a1c1de75467cfd5ac9013c
     .agents/skills/apm-workflow/scripts/propose_bootstrap_update.py.lock: sha256:76042d39ffdbb675188966b4fc41d312b0ec9374a7aa438d4f5e919adcf04c07
+    .agents/skills/changelog-workflow/LICENSE: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
     .agents/skills/changelog-workflow/README.md: sha256:7ef8167d26522d95f62b9f11d752487d62b6bfdae05850315189fbe2a19fed83
-    .agents/skills/changelog-workflow/SKILL.md: sha256:8d9de8e0e3c31c4a2c176a0d14e3f1a45daf3db364ede7dd86983c8c3f571f54
+    .agents/skills/changelog-workflow/SKILL.md: sha256:11b7377743b69f8c3f23dbdc08228a350b375c601e4e8bb70625d822a30c8068
     .agents/skills/changelog-workflow/agents/openai.yaml: sha256:6264e6dbd0433ab63370e15033ecb94da8dd131c4edcb1d3f2b9abdeb4f680f1
+    .agents/skills/code-quality-check/LICENSE: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
     .agents/skills/code-quality-check/README.md: sha256:398fd9d399fbe979bae75b23c277e9b13fac6edd7bdbc645821fc60e9ac856ac
     .agents/skills/code-quality-check/SKILL.md: sha256:1a7897522ac360d9f5607f4fba3141e9745584c9fe3943d11bb7c0a9520659d4
     .agents/skills/code-quality-check/agents/openai.yaml: sha256:69a8a75579e3b47dc69a176417b97441adf81bc54984d3f6bc114e47a68bc9b3
     .agents/skills/code-quality-check/references/avoiding-overengineering.md: sha256:51d42dc39ad47c4f3b908caa0b1fad8835acc516fc5ce6c917733dd410201342
+    .agents/skills/commit-message-quality-check/LICENSE: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
     .agents/skills/commit-message-quality-check/README.md: sha256:c23949080d05f47cce728410ca3190225397aa41ac2015c6f02ee478ec412a24
-    .agents/skills/commit-message-quality-check/SKILL.md: sha256:7b238a28221ed66fbbcdf22533403434f615eaed6a0153f5b94cbb290bb2c1cb
+    .agents/skills/commit-message-quality-check/SKILL.md: sha256:adf084ea231bfd5c64e6476ff277bd9c87d35d37dfd74c2a5438a5087e94ad68
     .agents/skills/commit-message-quality-check/agents/openai.yaml: sha256:faffd948a0989dcfc87dcd3b0580c4a7003d01ef436e66dab9f280df57de652c
+    .agents/skills/docker-quality-check/LICENSE: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
     .agents/skills/docker-quality-check/README.md: sha256:912a73d3de06babc6eed1ecdaf275139ae465797083dc5427affb54d00c57bf0
-    .agents/skills/docker-quality-check/SKILL.md: sha256:85b24dafab008013de4edada0ab17defd1bd06ac879b3a0342648620b4e56cce
+    .agents/skills/docker-quality-check/SKILL.md: sha256:50e77fa4e1e39ce14911397e5cc30c7cae6a6c1591be58082cc0bf0490fb38b8
     .agents/skills/docker-quality-check/agents/openai.yaml: sha256:56a5f1b83f050b12555bbf85d1fd66c206016b8f939b79370e250b4e661cafd7
     .agents/skills/docker-quality-check/assets/github/actions/check-docker-source/action.yml: sha256:983ef785b2daf4b9f46fcf1416bbf39a12ae7d331f7347ceb33270e614a3eeb5
     .agents/skills/docker-quality-check/assets/github/workflows/main.yml: sha256:d18b2a7f7162779fcba2af1e4fc662a58f4a30856d1934482dc9668931b3e409
@@ -134,9 +161,11 @@ dependencies:
     .agents/skills/docker-quality-check/references/ci-template-contract.md: sha256:e9d1a4f0c2e472dbe18f062a968f79e10daf10a87fa54091edfaead7222749b9
     .agents/skills/docker-quality-check/references/registry-image-deletion.md: sha256:a02688f52be5fccef96a2f25a70451eb8c579a46aa21ce27ee57ebc3a3f71a7e
     .agents/skills/docker-quality-check/references/runtime-isolation-validation.md: sha256:7eaadd59b0db06e156e52013e1beafaef8eb04ea47954a8db6e577a224cd8e02
+    .agents/skills/git-worktree-workflow/LICENSE: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
     .agents/skills/git-worktree-workflow/README.md: sha256:fa6483b5919a01b84fa0d6ffcbaae20b84ed3807e18029e8807e61b0ee4f9de9
     .agents/skills/git-worktree-workflow/SKILL.md: sha256:cb69640580964636669f5f60c0d97a4f1e6c7b20d3466695ffa35ab2efcca450
     .agents/skills/git-worktree-workflow/agents/openai.yaml: sha256:3eb9da73e7a041e77d82f0d5c3a8c67e914575cff8651b71d077db30fe3da99a
+    .agents/skills/github-workflow/LICENSE: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
     .agents/skills/github-workflow/README.md: sha256:5d23c667c4b4aedfdad8110690ac0a08cb9f91b91b6e75b8769a12f497324bae
     .agents/skills/github-workflow/SKILL.md: sha256:27ab6a9e3ce9a330084410978b8b77695bd8c1414cbb392f77b90938c62a097b
     .agents/skills/github-workflow/agents/openai.yaml: sha256:1f792d6b510760ad131a4b4d077dfc84da1cdee4c30efc8e47d3e92aac939e6c
@@ -144,17 +173,23 @@ dependencies:
     .agents/skills/github-workflow/references/remote-commit.md: sha256:df8b01a9457f672f9a463c6c7432b125944fc74dd000a2fa8357ee1ba2183882
     .agents/skills/github-workflow/references/repository-settings.md: sha256:4a7ac9d7281c203d84f4ba7ddad6940218194ed3e365ab1c3ff1d1b1519f87e6
     .agents/skills/github-workflow/scripts/check_llm_disclosure.py: sha256:bc9c5cbd8efa77095eac42e53da714ed8dff86fa3b0e7870fc3e7eca1ca36e20
+    .agents/skills/gitignore-workflow/LICENSE: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
     .agents/skills/gitignore-workflow/README.md: sha256:0de188ebcdd40ea1aec701410e1c2182049b66bc4ec4d83a3bf55685b4267d47
     .agents/skills/gitignore-workflow/SKILL.md: sha256:2ef38f42e418c10e0ba7632e3ba37614df97044dfa8847ad1338e6c4c896c089
     .agents/skills/gitignore-workflow/agents/openai.yaml: sha256:f6a9b176003028588ff4c1d9ee4e23c625892d00b65086bf4b6b26a3f896030d
-    .agents/skills/prose-quality-check/README.md: sha256:0e1c7df4ddf1875dc36643dc6547a07f03e7fae79031b7a51e21f2ed367b9e81
-    .agents/skills/prose-quality-check/SKILL.md: sha256:29c458b2c62e61348fa39ab626661db6117de64fb12d8b32179a9acf61dd63ec
+    .agents/skills/prose-quality-check/LICENSE: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+    .agents/skills/prose-quality-check/README.md: sha256:a799be9d0af50e20a0862b251ddd40fb1e0c34265e16584ac7bd99433bac41e2
+    .agents/skills/prose-quality-check/SKILL.ja.md: sha256:199ca0c4746bed241d3ae4d6603f7b8a578d9c1b558ea65fecc37c8707e8fc1e
+    .agents/skills/prose-quality-check/SKILL.md: sha256:ba18a41411ad5badc3709e4ac8367d1a6643c20d513d2819e29e4c8545dc3527
     .agents/skills/prose-quality-check/agents/openai.yaml: sha256:a0abf6489b64a09c4322c23e453912ecdc88a3dcf1131ee39d2367e8a2d865e0
     .agents/skills/prose-quality-check/assets/markdownlint-cli2.yaml: sha256:1044e29915fe15e9083f808d1170c84cfc0b848123c0da435cabb9512d39c203
     .agents/skills/prose-quality-check/references/durable-context.md: sha256:027cc12a9d479890c4a6a88d223c619b2568370aeb6ff37fabb351af85f1dd28
     .agents/skills/prose-quality-check/references/handoff-notes.md: sha256:15470b6bb5ad5ad5e618392d7ae1a3939c0c4e63b2f630196f3d4b6ca56c39f7
+    .agents/skills/prose-quality-check/references/markdown-list-boundaries.ja.md: sha256:2f7956c10e6eff9933dd48292ec07f4e02c1da19a5f39b1383ba52f7ca8907aa
+    .agents/skills/prose-quality-check/references/markdown-list-boundaries.md: sha256:e63735ce147aed9f916db03b7027c219793520dab9530d99206a32d5deb662ea
     .agents/skills/prose-quality-check/references/status-wording.md: sha256:6b1778b7da38392f493944751d75b2c1659efc307382874baeb2e3083f06db2c
-    .agents/skills/prose-quality-check/references/writing-guides.md: sha256:40264bc89a19402ef0b8eaf4401dbd8e8213612c47f600b5d9a79cdf5ec5415d
+    .agents/skills/prose-quality-check/references/writing-guides.md: sha256:56dd0b84a682205f4a65ec634438c2a933719f99445f4761f79d4c6803f73cb1
+    .agents/skills/python-quality-check/LICENSE: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
     .agents/skills/python-quality-check/README.md: sha256:20a23003a24a8caf2f03dd5a06bed99c81cf93ab53fe5a196c6a67ab59c53b0e
     .agents/skills/python-quality-check/SKILL.md: sha256:f32a4b7f394e73c3d7ed56cd8c525cc679010573d8586776dbb54b1aff1c6491
     .agents/skills/python-quality-check/agents/openai.yaml: sha256:f0b4ad3807e177becec02271314fb32c1ec8d5a7682725ddd4a611a5381084d1
@@ -168,17 +203,24 @@ dependencies:
     .agents/skills/python-quality-check/scripts/inspect_distribution.py.lock: sha256:76042d39ffdbb675188966b4fc41d312b0ec9374a7aa438d4f5e919adcf04c07
     .agents/skills/python-quality-check/scripts/test_check_project.py: sha256:3f11ecf64d5febb40c3401cd1af77fdc979c273ed3e58000c5de15cc75bf4f89
     .agents/skills/python-quality-check/scripts/test_inspect_distribution.py: sha256:71758c1bb5e05991d8965a323f41e7c25aba529e777a9340d38c10f433392263
+    .agents/skills/release-note-workflow/LICENSE: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
     .agents/skills/release-note-workflow/README.md: sha256:f13446e75a1c77495c4d55476ba8ca919aa3181e0864feb7a668a20a5cdf964b
     .agents/skills/release-note-workflow/SKILL.md: sha256:518296cb00d1ef181785ea8abd0150b9704b5cdd05a48fc0390284c548ef421c
     .agents/skills/release-note-workflow/agents/openai.yaml: sha256:30cfe7d4520783cfc8c72f5f81cc3e7a5708a5827e691f0003a665d89558fda0
+    .agents/skills/security-check/LICENSE: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
     .agents/skills/security-check/README.md: sha256:77d4bcc70596b8f4d215ab50ca009e6f325b322240bdd7c69348f4373cb1bc3d
-    .agents/skills/security-check/SKILL.md: sha256:0b919d18cd67918421bd9d4044968e28c5a795fb632c29e766db98f28ef4d522
+    .agents/skills/security-check/SKILL.md: sha256:e002396c2d09249281d2999ba91b8cb9ac7fc6e6921d8c04f2ad5e4ac03bcdf7
     .agents/skills/security-check/agents/openai.yaml: sha256:6dc7863bcac5c5019b10945b3f4a7d0525f5611a12278b872d45954572ba2a13
     .agents/skills/security-check/references/advisory-review.md: sha256:bd01b017828ae75ca0baf126d20545669175dde84f8dd4d385cb701dbfc33dc9
     .agents/skills/security-check/references/artifact-inspection.md: sha256:9842555f4789e77e6cf3d22b000116497207ecf6fa5587f2b1fe0dc20e7dffda
+    .agents/skills/security-check/references/common-cooldown-exception-rules.md: sha256:19ea1a0a081171903b917b2b5cd16831696f87fbe76aaae9a0fb57b19605ca36
+    .agents/skills/security-check/references/compose-cooldown-exceptions.md: sha256:579f9187cec26f025dcae50061fe8ea267215e277abed79f7c5bbd70a6940abd
     .agents/skills/security-check/references/distributed-software-licensing.md: sha256:dce7c9fbfe665eb875388ab732b63b0226a5fd4592b12a62c42b6d1372c0d025
     .agents/skills/security-check/references/external-code-execution.md: sha256:03d666ef02095acc8b6d5e03d1bb8378f8b38ce01c6f006d2f7934fcfb6bfe4b
-  content_hash: sha256:2f3bf8cc2605e293287f70172a3e0bad0cd55bde3c95f19f620f53aeafda7389
+    .agents/skills/security-check/references/nuget-cooldown-exceptions.md: sha256:a504b17c0231a26c0b79f0c011bcf8cc46b4f24d3e75fe6bd90b8b4610c466df
+    .agents/skills/security-check/references/pnpm-cooldown-exceptions.md: sha256:68a167c306e896e7aad0ab1c338675ee85088e7944c8ec849f11274f0d22be81
+    .agents/skills/security-check/references/uv-cooldown-exceptions.md: sha256:baae3e7c68077f1df29bc81c5f6580d0257fa0e2a8172da14a2359dce058fde4
+  content_hash: sha256:da2b144eb0d24814e452c2d1874818f18930c6d4ec838e60ada279bb8f1448f0
   skill_subset:
   - apm-workflow
   - changelog-workflow
@@ -192,7 +234,223 @@ dependencies:
   - python-quality-check
   - release-note-workflow
   - security-check
+  package_targets:
+  - codex
   declared_license: MIT
+  carried_licenses:
+  - path: .agents/skills/agents-md-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/apm-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/aws-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/bepinex-mono-mod-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/bws-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/changelog-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/code-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/commit-message-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/dependency-update-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/development-environment-update-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/docker-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/domain-architecture-docs-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/empirical-prompt-tuning/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/english-prose-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/flet-project-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/git-worktree-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/github-actions-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/github-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/gitignore-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/hugo-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/japanese-prose-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/kopia-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/lethal-company-analyze/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/local-llm-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/mise-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/node-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/prose-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/python-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/release-note-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/rollout-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/runbook-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/security-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/skill-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/test-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/unity-game-analyze/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .agents/skills/wsl-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/agents-md-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/apm-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/aws-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/bepinex-mono-mod-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/bws-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/changelog-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/code-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/commit-message-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/dependency-update-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/development-environment-update-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/docker-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/domain-architecture-docs-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/english-prose-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/flet-project-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/git-worktree-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/github-actions-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/github-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/gitignore-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/hugo-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/japanese-prose-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/kopia-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/lethal-company-analyze/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/local-llm-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/mise-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/node-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/prose-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/python-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/release-note-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/rollout-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/runbook-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/security-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/skill-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/test-quality-check/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/unity-game-analyze/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+  - path: .apm/skills/wsl-workflow/LICENSE
+    source: LICENSE
+    hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
 deployments:
 - kind: project-relative
   target: codex
@@ -203,6 +461,15 @@ deployments:
   - aoirint/skills
   active_owner: aoirint/skills
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/apm-workflow/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
 - kind: project-relative
   target: codex
   value: .agents/skills/apm-workflow/README.md
@@ -220,7 +487,7 @@ deployments:
   owners:
   - aoirint/skills
   active_owner: aoirint/skills
-  content_hash: sha256:e0d74b6166c810e57869ac349e400b73fb6502e46c3b979b9489bd3305b7faa0
+  content_hash: sha256:6c6e57d8bd3a630194d8b3c46c1a459dec6fff4a87fc81fa584f4df63083fbb1
 - kind: project-relative
   target: codex
   value: .agents/skills/apm-workflow/agents/openai.yaml
@@ -238,7 +505,7 @@ deployments:
   owners:
   - aoirint/skills
   active_owner: aoirint/skills
-  content_hash: sha256:9112412627ced083e1e687d4b3623217af40cc3f815a2ce294e5e8d5aac1c331
+  content_hash: sha256:4da9bfa17c484f13438c122311442cb004cdf97b87bbec1bfc5868e72e84576f
 - kind: project-relative
   target: codex
   value: .agents/skills/apm-workflow/references/bootstrap-refresh.md
@@ -247,7 +514,7 @@ deployments:
   owners:
   - aoirint/skills
   active_owner: aoirint/skills
-  content_hash: sha256:e12c66f02ca6b3b56d5679fe2f28b9c23d4ce060cf7f448204da40d7508c0e32
+  content_hash: sha256:9f6817c0d9cfff674afc918a249959c216193f035cce5ad91928d46a171e09bc
 - kind: project-relative
   target: codex
   value: .agents/skills/apm-workflow/references/cli-acquisition.md
@@ -256,7 +523,7 @@ deployments:
   owners:
   - aoirint/skills
   active_owner: aoirint/skills
-  content_hash: sha256:9274eeaab5ea5d1c6e9ec015ee36a4dcc2dc3e8f2be8bcad3f5cdac5ebde3dd4
+  content_hash: sha256:996f339a598826261d85ad8beba37c2f1501ed4a91e136ff5b4b26f8133a0798
 - kind: project-relative
   target: codex
   value: .agents/skills/apm-workflow/references/cli-selection.md
@@ -265,7 +532,7 @@ deployments:
   owners:
   - aoirint/skills
   active_owner: aoirint/skills
-  content_hash: sha256:fb363afd421212d2e19d7e7125e0a49224fbfc329f9f493ad175d055fafe06e6
+  content_hash: sha256:e592e5db5cd61c19b038038687fc333d0b712e4f87279718c55236dd694613e9
 - kind: project-relative
   target: codex
   value: .agents/skills/apm-workflow/references/collection-maintenance.md
@@ -283,7 +550,7 @@ deployments:
   owners:
   - aoirint/skills
   active_owner: aoirint/skills
-  content_hash: sha256:83ca37b3a24f5d57b374aa5d4d0ede40c9b7879ddb30ee88b1cb3a4f0dce513e
+  content_hash: sha256:9be00c33d344270a5dfd08ae7ed6dbabf0718ceae8aafa6bd35906a84658d9d9
 - kind: project-relative
   target: codex
   value: .agents/skills/apm-workflow/references/dependency-deployment.md
@@ -292,7 +559,7 @@ deployments:
   owners:
   - aoirint/skills
   active_owner: aoirint/skills
-  content_hash: sha256:e43aa1dbc4b786d016ff38f9af5c92341950104c1a0bd0fe9a8f52c29a2e1b65
+  content_hash: sha256:bd7e058b06117fc7542b6bb9ba61a2e2fa7bfa6025e38831c58407a84fe791a7
 - kind: project-relative
   target: codex
   value: .agents/skills/apm-workflow/references/dependency-updates.md
@@ -340,6 +607,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/changelog-workflow/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+- kind: project-relative
+  target: codex
   value: .agents/skills/changelog-workflow/README.md
   runtime: null
   scope: project
@@ -355,7 +631,7 @@ deployments:
   owners:
   - aoirint/skills
   active_owner: aoirint/skills
-  content_hash: sha256:8d9de8e0e3c31c4a2c176a0d14e3f1a45daf3db364ede7dd86983c8c3f571f54
+  content_hash: sha256:11b7377743b69f8c3f23dbdc08228a350b375c601e4e8bb70625d822a30c8068
 - kind: project-relative
   target: codex
   value: .agents/skills/changelog-workflow/agents/openai.yaml
@@ -374,6 +650,15 @@ deployments:
   - aoirint/skills
   active_owner: aoirint/skills
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/code-quality-check/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
 - kind: project-relative
   target: codex
   value: .agents/skills/code-quality-check/README.md
@@ -421,6 +706,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/commit-message-quality-check/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+- kind: project-relative
+  target: codex
   value: .agents/skills/commit-message-quality-check/README.md
   runtime: null
   scope: project
@@ -436,7 +730,7 @@ deployments:
   owners:
   - aoirint/skills
   active_owner: aoirint/skills
-  content_hash: sha256:7b238a28221ed66fbbcdf22533403434f615eaed6a0153f5b94cbb290bb2c1cb
+  content_hash: sha256:adf084ea231bfd5c64e6476ff277bd9c87d35d37dfd74c2a5438a5087e94ad68
 - kind: project-relative
   target: codex
   value: .agents/skills/commit-message-quality-check/agents/openai.yaml
@@ -457,6 +751,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/docker-quality-check/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+- kind: project-relative
+  target: codex
   value: .agents/skills/docker-quality-check/README.md
   runtime: null
   scope: project
@@ -472,7 +775,7 @@ deployments:
   owners:
   - aoirint/skills
   active_owner: aoirint/skills
-  content_hash: sha256:85b24dafab008013de4edada0ab17defd1bd06ac879b3a0342648620b4e56cce
+  content_hash: sha256:50e77fa4e1e39ce14911397e5cc30c7cae6a6c1591be58082cc0bf0490fb38b8
 - kind: project-relative
   target: codex
   value: .agents/skills/docker-quality-check/agents/openai.yaml
@@ -556,6 +859,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/git-worktree-workflow/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+- kind: project-relative
+  target: codex
   value: .agents/skills/git-worktree-workflow/README.md
   runtime: null
   scope: project
@@ -590,6 +902,15 @@ deployments:
   - aoirint/skills
   active_owner: aoirint/skills
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/github-workflow/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
 - kind: project-relative
   target: codex
   value: .agents/skills/github-workflow/README.md
@@ -664,6 +985,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/gitignore-workflow/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+- kind: project-relative
+  target: codex
   value: .agents/skills/gitignore-workflow/README.md
   runtime: null
   scope: project
@@ -700,13 +1030,31 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/prose-quality-check/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+- kind: project-relative
+  target: codex
   value: .agents/skills/prose-quality-check/README.md
   runtime: null
   scope: project
   owners:
   - aoirint/skills
   active_owner: aoirint/skills
-  content_hash: sha256:0e1c7df4ddf1875dc36643dc6547a07f03e7fae79031b7a51e21f2ed367b9e81
+  content_hash: sha256:a799be9d0af50e20a0862b251ddd40fb1e0c34265e16584ac7bd99433bac41e2
+- kind: project-relative
+  target: codex
+  value: .agents/skills/prose-quality-check/SKILL.ja.md
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:199ca0c4746bed241d3ae4d6603f7b8a578d9c1b558ea65fecc37c8707e8fc1e
 - kind: project-relative
   target: codex
   value: .agents/skills/prose-quality-check/SKILL.md
@@ -715,7 +1063,7 @@ deployments:
   owners:
   - aoirint/skills
   active_owner: aoirint/skills
-  content_hash: sha256:29c458b2c62e61348fa39ab626661db6117de64fb12d8b32179a9acf61dd63ec
+  content_hash: sha256:ba18a41411ad5badc3709e4ac8367d1a6643c20d513d2819e29e4c8545dc3527
 - kind: project-relative
   target: codex
   value: .agents/skills/prose-quality-check/agents/openai.yaml
@@ -754,6 +1102,24 @@ deployments:
   content_hash: sha256:15470b6bb5ad5ad5e618392d7ae1a3939c0c4e63b2f630196f3d4b6ca56c39f7
 - kind: project-relative
   target: codex
+  value: .agents/skills/prose-quality-check/references/markdown-list-boundaries.ja.md
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:2f7956c10e6eff9933dd48292ec07f4e02c1da19a5f39b1383ba52f7ca8907aa
+- kind: project-relative
+  target: codex
+  value: .agents/skills/prose-quality-check/references/markdown-list-boundaries.md
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:e63735ce147aed9f916db03b7027c219793520dab9530d99206a32d5deb662ea
+- kind: project-relative
+  target: codex
   value: .agents/skills/prose-quality-check/references/status-wording.md
   runtime: null
   scope: project
@@ -769,7 +1135,7 @@ deployments:
   owners:
   - aoirint/skills
   active_owner: aoirint/skills
-  content_hash: sha256:40264bc89a19402ef0b8eaf4401dbd8e8213612c47f600b5d9a79cdf5ec5415d
+  content_hash: sha256:56dd0b84a682205f4a65ec634438c2a933719f99445f4761f79d4c6803f73cb1
 - kind: project-relative
   target: codex
   value: .agents/skills/python-quality-check
@@ -779,6 +1145,15 @@ deployments:
   - aoirint/skills
   active_owner: aoirint/skills
   content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/python-quality-check/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
 - kind: project-relative
   target: codex
   value: .agents/skills/python-quality-check/README.md
@@ -907,6 +1282,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/release-note-workflow/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+- kind: project-relative
+  target: codex
   value: .agents/skills/release-note-workflow/README.md
   runtime: null
   scope: project
@@ -943,6 +1327,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: codex
+  value: .agents/skills/security-check/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:fb3fd7180d947f60bab341a07003a4cf9f93b330cc522db809ced1b1cb51ac6f
+- kind: project-relative
+  target: codex
   value: .agents/skills/security-check/README.md
   runtime: null
   scope: project
@@ -958,7 +1351,7 @@ deployments:
   owners:
   - aoirint/skills
   active_owner: aoirint/skills
-  content_hash: sha256:0b919d18cd67918421bd9d4044968e28c5a795fb632c29e766db98f28ef4d522
+  content_hash: sha256:e002396c2d09249281d2999ba91b8cb9ac7fc6e6921d8c04f2ad5e4ac03bcdf7
 - kind: project-relative
   target: codex
   value: .agents/skills/security-check/agents/openai.yaml
@@ -988,6 +1381,24 @@ deployments:
   content_hash: sha256:9842555f4789e77e6cf3d22b000116497207ecf6fa5587f2b1fe0dc20e7dffda
 - kind: project-relative
   target: codex
+  value: .agents/skills/security-check/references/common-cooldown-exception-rules.md
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:19ea1a0a081171903b917b2b5cd16831696f87fbe76aaae9a0fb57b19605ca36
+- kind: project-relative
+  target: codex
+  value: .agents/skills/security-check/references/compose-cooldown-exceptions.md
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:579f9187cec26f025dcae50061fe8ea267215e277abed79f7c5bbd70a6940abd
+- kind: project-relative
+  target: codex
   value: .agents/skills/security-check/references/distributed-software-licensing.md
   runtime: null
   scope: project
@@ -1004,3 +1415,30 @@ deployments:
   - aoirint/skills
   active_owner: aoirint/skills
   content_hash: sha256:03d666ef02095acc8b6d5e03d1bb8378f8b38ce01c6f006d2f7934fcfb6bfe4b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/security-check/references/nuget-cooldown-exceptions.md
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:a504b17c0231a26c0b79f0c011bcf8cc46b4f24d3e75fe6bd90b8b4610c466df
+- kind: project-relative
+  target: codex
+  value: .agents/skills/security-check/references/pnpm-cooldown-exceptions.md
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:68a167c306e896e7aad0ab1c338675ee85088e7944c8ec849f11274f0d22be81
+- kind: project-relative
+  target: codex
+  value: .agents/skills/security-check/references/uv-cooldown-exceptions.md
+  runtime: null
+  scope: project
+  owners:
+  - aoirint/skills
+  active_owner: aoirint/skills
+  content_hash: sha256:baae3e7c68077f1df29bc81c5f6580d0257fa0e2a8172da14a2359dce058fde4
