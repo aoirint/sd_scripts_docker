@@ -18,4 +18,4 @@
   for lock operations. Keep the project version at `0.0.0`.
 - Restore with `apm install --frozen` and verify with `apm audit --ci`.
 - Propose common Skill changes in [aoirint/skills](https://github.com/aoirint/skills).
-- Record any direct-pin cooldown exception only in [Third-Party Notices](THIRD_PARTY_NOTICES.md).
+- Record a direct Skill pin cooldown exception immediately above its `ref:` in [apm.yml](apm.yml).

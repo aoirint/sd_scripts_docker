@@ -27,11 +27,7 @@ that are present in that checkout.
 - Source: [aoirint/skills](https://github.com/aoirint/skills), selected from
   `.apm/skills/`
 - Pinned commit:
-  [`d7e4e238f6aa4f80b1be13194a0e291bc18aef0f`](https://github.com/aoirint/skills/tree/d7e4e238f6aa4f80b1be13194a0e291bc18aef0f)
+  [`91f76e10efe006b1fdfc7656fad36114d6ba85e8`](https://github.com/aoirint/skills/tree/91f76e10efe006b1fdfc7656fad36114d6ba85e8)
 - Deployed paths: `.agents/skills/{apm-workflow,changelog-workflow,code-quality-check,commit-message-quality-check,docker-quality-check,git-worktree-workflow,github-workflow,gitignore-workflow,prose-quality-check,python-quality-check,release-note-workflow,security-check}/`
-- License: [MIT](https://github.com/aoirint/skills/blob/d7e4e238f6aa4f80b1be13194a0e291bc18aef0f/LICENSE)
+- License: [MIT](https://github.com/aoirint/skills/blob/91f76e10efe006b1fdfc7656fad36114d6ba85e8/LICENSE)
 - Copyright: Copyright (c) 2026 aoirint
-
-- Cooldown: the maintainer requested immediate adoption of this exact direct
-  `aoirint/skills` commit. This exception waives only its waiting period;
-  dependencies remain subject to independent review and cooldown.
