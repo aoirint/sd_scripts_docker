@@ -14,7 +14,8 @@
 
 - Use `apm-workflow` to review, update, or verify the selected Skills. Do not
   edit the generated files in `.agents/skills/` directly.
-- Use APM CLI 0.35.0 for lock operations and keep the project version at `0.0.0`.
+- Use the APM CLI version pinned in the [Docker source check](.github/actions/check-docker-source/action.yml)
+  for lock operations. Keep the project version at `0.0.0`.
 - Restore with `apm install --frozen` and verify with `apm audit --ci`.
 - Propose common Skill changes in [aoirint/skills](https://github.com/aoirint/skills).
 - Record any direct-pin cooldown exception only in [Third-Party Notices](THIRD_PARTY_NOTICES.md).
